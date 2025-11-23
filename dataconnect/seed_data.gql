@@ -1,0 +1,79 @@
+mutation CreateDemoData @transaction @auth(level: NO_ACCESS) {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "demouser1",
+      email: "demouser1@example.com",
+      passwordHash: "passwordhash1",
+      createdAt: "2024-04-26T10:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      username: "demouser2",
+      email: "demouser2@example.com",
+      passwordHash: "passwordhash2",
+      createdAt: "2024-04-26T11:00:00Z"
+    }
+  ])
+  item_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440002",
+      ownerId: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Example Item 1",
+      description: "This is an example item.",
+      dailyRate: 10.0,
+      minRentalDays: 1,
+      maxRentalDays: 30,
+      availabilityStartDate: "2024-04-27",
+      availabilityEndDate: "2024-05-27",
+      createdAt: "2024-04-26T12:00:00Z"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440003",
+      ownerId: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Example Item 2",
+      description: "Another example item.",
+      dailyRate: 15.0,
+      minRentalDays: 3,
+      maxRentalDays: 15,
+      availabilityStartDate: "2024-04-28",
+      availabilityEndDate: "2024-05-20",
+      createdAt: "2024-04-26T13:00:00Z"
+    }
+  ])
+  rentalAgreement_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440004",
+      itemId: "550e8400-e29b-41d4-a716-446655440002",
+      renterId: "550e8400-e29b-41d4-a716-446655440001",
+      rentalStartDate: "2024-04-29",
+      rentalEndDate: "2024-05-05",
+      totalPrice: 70.0,
+      status: "active",
+      createdAt: "2024-04-26T14:00:00Z"
+    }
+  ])
+  payment_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440005",
+      payerId: "550e8400-e29b-41d4-a716-446655440001",
+      rentalAgreementId: "550e8400-e29b-41d4-a716-446655440004",
+      amount: 70.0,
+      method: "credit_card",
+      status: "completed",
+      transactionId: "transaction_123",
+      paymentDate: "2024-04-26T15:00:00Z"
+    }
+  ])
+  review_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440006",
+      itemId: "550e8400-e29b-41d4-a716-446655440002",
+      rentalAgreementId: "550e8400-e29b-41d4-a716-446655440004",
+      reviewerId: "550e8400-e29b-41d4-a716-446655440001",
+      comment: "Great item!",
+      rating: 5,
+      createdAt: "2024-04-26T16:00:00Z"
+    }
+  ])
+}

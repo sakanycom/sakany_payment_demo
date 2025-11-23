@@ -1,0 +1,42 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function to check if user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check file size (max 5MB)
+    function isValidSize() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+    
+    // Helper function to check if file is an image
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    // User profile images
+    match /users/{userId}/{allPaths=**} {
+      allow read: if true; // Anyone can read profile images
+      allow write: if isSignedIn() && 
+        request.auth.uid == userId && 
+        isValidSize() && 
+        isImage();
+    }
+    
+    // Property images
+    match /properties/{propertyId}/{allPaths=**} {
+      allow read: if true; // Anyone can read property images
+      allow write: if isSignedIn() && 
+        isValidSize() && 
+        isImage();
+    }
+    
+    // Message attachments
+    match /messages/{conversationId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isValidSize();
+    }
+  }
+}

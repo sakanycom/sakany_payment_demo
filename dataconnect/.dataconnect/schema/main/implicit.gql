@@ -1,0 +1,62 @@
+extend type Item {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Item", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Item`.`owner`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  ownerId: UUID! @fdc_generated(from: "Item.owner", purpose: IMPLICIT_REF_FIELD)
+}
+extend type Payment {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Payment", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Payment`.`payer`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  payerId: UUID! @fdc_generated(from: "Payment.payer", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Payment`.`rentalAgreement`. It must match the value of `RentalAgreement`.`id`. See `@ref` for how to customize it.
+  """
+  rentalAgreementId: UUID! @fdc_generated(from: "Payment.rentalAgreement", purpose: IMPLICIT_REF_FIELD)
+}
+extend type RentalAgreement {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "RentalAgreement", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `RentalAgreement`.`item`. It must match the value of `Item`.`id`. See `@ref` for how to customize it.
+  """
+  itemId: UUID! @fdc_generated(from: "RentalAgreement.item", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `RentalAgreement`.`renter`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  renterId: UUID! @fdc_generated(from: "RentalAgreement.renter", purpose: IMPLICIT_REF_FIELD)
+}
+extend type Review {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "Review", purpose: IMPLICIT_KEY_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Review`.`item`. It must match the value of `Item`.`id`. See `@ref` for how to customize it.
+  """
+  itemId: UUID! @fdc_generated(from: "Review.item", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Review`.`rentalAgreement`. It must match the value of `RentalAgreement`.`id`. See `@ref` for how to customize it.
+  """
+  rentalAgreementId: UUID! @fdc_generated(from: "Review.rentalAgreement", purpose: IMPLICIT_REF_FIELD)
+  """
+  ✨ Implicit foreign key field based on `Review`.`reviewer`. It must match the value of `User`.`id`. See `@ref` for how to customize it.
+  """
+  reviewerId: UUID! @fdc_generated(from: "Review.reviewer", purpose: IMPLICIT_REF_FIELD)
+}
+extend type User {
+  """
+  ✨ Implicit primary key field. It's a UUID column default to a generated new value. See `@table` for how to customize it.
+  """
+  id: UUID! @default(expr: "uuidV4()") @fdc_generated(from: "User", purpose: IMPLICIT_KEY_FIELD)
+}

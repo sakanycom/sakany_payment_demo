@@ -1,0 +1,59 @@
+type User @table {
+  username: String!
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  profilePictureUrl: String
+  contactNumber: String
+  address: String
+}
+
+type Item @table {
+  owner: User!
+  name: String!
+  description: String!
+  dailyRate: Float!
+  availabilityStartDate: Date!
+  availabilityEndDate: Date!
+  createdAt: Timestamp!
+  category: String
+  imageUrl: String
+  condition: String
+  minRentalDays: Int
+  maxRentalDays: Int
+}
+
+type RentalAgreement @table {
+  item: Item!
+  renter: User!
+  rentalStartDate: Date!
+  rentalEndDate: Date!
+  totalPrice: Float!
+  status: String!
+  createdAt: Timestamp!
+  ownerNotes: String
+  renterNotes: String
+}
+
+type Payment @table {
+  rentalAgreement: RentalAgreement!
+  payer: User!
+  amount: Float!
+  paymentDate: Timestamp!
+  method: String!
+  status: String!
+  transactionId: String!
+  currency: String
+}
+
+type Review @table {
+  item: Item!
+  reviewer: User!
+  rentalAgreement: RentalAgreement!
+  rating: Int!
+  comment: String!
+  createdAt: Timestamp!
+  reviewFor: String
+}

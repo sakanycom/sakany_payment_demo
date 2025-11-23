@@ -1,0 +1,39 @@
+Analyzing sakany_payment_demo...                                
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\theme\app_theme.dart:58:27 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\core\theme\app_theme.dart:66:27 - deprecated_member_use
+warning - Unused import: '/auth/firebase_auth/auth_util.dart' - lib\formadepago_widget.dart:1:8 - unused_import
+warning - Unused import: '/sakanycom/components/index.dart' - lib\formadepago_widget.dart:8:8 - unused_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\formadepago_widget.dart:9:8 - unnecessary_import
+warning - Unused import: '/custom_code/actions/index.dart' - lib\formadepago_widget.dart:10:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart' - lib\formadepago_widget.dart:11:8 - unused_import
+warning - Unused import: '/flutter_flow/random_data_util.dart' - lib\formadepago_widget.dart:12:8 - unused_import
+warning - Unused import: '/index.dart' - lib\formadepago_widget.dart:13:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart' - lib\formadepago_widget.dart:15:8 - unused_import
+warning - Unused import: 'package:flutter/gestures.dart' - lib\formadepago_widget.dart:16:8 - unused_import
+   info - The import of 'package:flutter/services.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart' - lib\formadepago_widget.dart:18:8 - unnecessary_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart' - lib\formadepago_widget.dart:20:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart' - lib\formadepago_widget.dart:21:8 - unused_import
+warning - Unused import: 'package:url_launcher/url_launcher.dart' - lib\formadepago_widget.dart:22:8 - unused_import
+warning - Unused import: 'package:webviewx_plus/webviewx_plus.dart' - lib\formadepago_widget.dart:23:8 - unused_import
+warning - The value of the local variable 'columnAdminRecord' isn't used - lib\formadepago_widget.dart:144:27 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\register_screen.dart:306:53 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\booking\booking_request_screen.dart:254:50 - deprecated_member_use
+  error - The argument type 'CarouselController' can't be assigned to the parameter type 'CarouselSliderController?'.  - lib\screens\onboarding\onboarding_screen.dart:64:37 - argument_type_not_assignable
+  error - The method 'nextPage' isn't defined for the type 'CarouselController' - lib\screens\onboarding\onboarding_screen.dart:122:47 - undefined_method
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\onboarding\onboarding_screen.dart:146:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\payment\payment_confirmation_screen.dart:28:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\payment\payment_screen.dart:187:39 - deprecated_member_use
+  error - The named parameter 'center' isn't defined - lib\screens\properties\map_view_screen.dart:14:11 - undefined_named_parameter
+  error - The named parameter 'zoom' isn't defined - lib\screens\properties\map_view_screen.dart:15:11 - undefined_named_parameter
+  error - The named parameter 'center' isn't defined - lib\screens\properties\property_detail_screen.dart:225:31 - undefined_named_parameter
+  error - The named parameter 'zoom' isn't defined - lib\screens\properties\property_detail_screen.dart:226:31 - undefined_named_parameter
+  error - The named parameter 'child' is required, but there's no corresponding argument - lib\screens\properties\property_detail_screen.dart:235:35 - missing_required_argument
+  error - The named parameter 'builder' isn't defined - lib\screens\properties\property_detail_screen.dart:237:37 - undefined_named_parameter
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\splash\splash_screen.dart:96:47 - deprecated_member_use
+  error - The class 'GoogleSignIn' doesn't have an unnamed constructor - lib\services\auth_service.dart:9:38 - new_with_undefined_constructor_default
+  error - The method 'signIn' isn't defined for the type 'GoogleSignIn' - lib\services\auth_service.dart:80:67 - undefined_method
+  error - The getter 'accessToken' isn't defined for the type 'GoogleSignInAuthentication' - lib\services\auth_service.dart:91:33 - undefined_getter
+   info - 'desiredAccuracy' is deprecated and shouldn't be used. use settings parameter with AndroidSettings, AppleSettings, WebSettings, or LocationSettings - lib\services\map_service.dart:30:9 - deprecated_member_use
+
+35 issues found. (ran in 4.9s)

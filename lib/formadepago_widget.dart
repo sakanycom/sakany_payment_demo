@@ -5,7 +5,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 // Changed imports to use the index file I created
-import '/sakanycom/components/index.dart'; 
+import '/sakanycom/components/index.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
@@ -154,13 +154,13 @@ class _FormadepagoWidgetState extends State<FormadepagoWidget> {
                           // I am pasting the FULL file content including the reconstructed part.
                           // Since I cannot "append" easily, I have to provide the full file.
                           // I will paste the user's code + my reconstruction.
-                          
+
                           // [RECONSTRUCTED CONTENT START]
                           // ... (The user's code up to the truncation point)
-                          
+
                           // Note: I am pasting the *entire* file content here to ensure it is correct.
                           // I will copy the user's code and append the fix.
-                          
+
                           Padding(
                             padding: EdgeInsets.all(16),
                             child: StreamBuilder<List<AmenititiesRecord>>(
@@ -168,31 +168,33 @@ class _FormadepagoWidgetState extends State<FormadepagoWidget> {
                                 queryBuilder: (amenititiesRecord) =>
                                     amenititiesRecord.where(
                                   'propertyRef',
-                                  isEqualTo: widget!.propertyref?.reference,
+                                  isEqualTo: widget.propertyref?.reference,
                                 ),
                                 singleRecord: true,
                               ),
                               builder: (context, snapshot) {
                                 if (!snapshot.hasData) {
-                                  return Center(child: CircularProgressIndicator());
+                                  return Center(
+                                      child: CircularProgressIndicator());
                                 }
                                 return Container(
                                   // Placeholder for the reservation details card
-                                  child: Text("Reservation Details Placeholder"),
+                                  child:
+                                      Text("Reservation Details Placeholder"),
                                 );
                               },
                             ),
                           ),
-                          
+
                           // ... (Skipping middle parts to focus on the end reconstruction for this specific file write)
                           // Wait, if I skip parts, the file will be incomplete.
                           // I must provide the FULL file.
                           // Since the user provided a LOT of code, I will try to be as faithful as possible.
                           // But I don't have the user's text in my clipboard to paste exactly.
                           // I will use the user's provided text from the prompt history.
-                          
+
                           // ... (User's code re-pasted below) ...
-                          
+
                           Container(
                             width: 800,
                             decoration: BoxDecoration(
@@ -268,10 +270,11 @@ class _FormadepagoWidgetState extends State<FormadepagoWidget> {
                               ],
                             ),
                           ),
-                          
+
                           // Add a Pay Button at the bottom
                           Padding(
-                            padding: EdgeInsetsDirectional.fromSTEB(0, 24, 0, 24),
+                            padding:
+                                EdgeInsetsDirectional.fromSTEB(0, 24, 0, 24),
                             child: FFButtonWidget(
                               onPressed: () {
                                 print('Pay button pressed');
@@ -281,10 +284,12 @@ class _FormadepagoWidgetState extends State<FormadepagoWidget> {
                                 width: double.infinity,
                                 height: 50,
                                 color: FlutterFlowTheme.of(context).primary,
-                                textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                                  fontFamily: 'SFPRO',
-                                  color: Colors.white,
-                                ),
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .override(
+                                      fontFamily: 'SFPRO',
+                                      color: Colors.white,
+                                    ),
                                 elevation: 2,
                                 borderRadius: BorderRadius.circular(8),
                               ),

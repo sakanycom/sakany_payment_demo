@@ -37,7 +37,7 @@
 <body>
     <!-- This script installs the service worker and starts the app. -->
     <script>
-        var serviceWorkerVersion = null;
+        var serviceWorkerVersion = '{{flutter_service_worker_version}}';
         var scriptLoaded = false;
         function loadMainDartJs() {
             if (scriptLoaded) {

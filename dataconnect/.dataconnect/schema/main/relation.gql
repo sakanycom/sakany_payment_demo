@@ -1,0 +1,1020 @@
+extend type Item {
+  """
+  ✨ List `RentalAgreement` objects in a one-to-many relationship (where `RentalAgreement`.`item` is this object).
+  """
+  rentalAgreements_on_item(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: RentalAgreement_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [RentalAgreement_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: RentalAgreement_Having
+  ): [RentalAgreement!]! @fdc_generated(from: "RentalAgreement.item", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Review` objects in a one-to-many relationship (where `Review`.`item` is this object).
+  """
+  reviews_on_item(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Review_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Review_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Review_Having
+  ): [Review!]! @fdc_generated(from: "Review.item", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Item", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Item` table.
+  """
+  _count: Int! @fdc_generated(from: "Item.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `availabilityEndDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  availabilityEndDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.availabilityEndDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `availabilityStartDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  availabilityStartDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.availabilityStartDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `category` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  category_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.category", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `condition` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  condition_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.condition", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `dailyRate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  dailyRate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.dailyRate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `description` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  description_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.description", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `imageUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  imageUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.imageUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `maxRentalDays` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  maxRentalDays_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.maxRentalDays", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `minRentalDays` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  minRentalDays_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.minRentalDays", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `name` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  name_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.name", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Item` table where the `ownerId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  ownerId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Item.ownerId", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `dailyRate` field in the `Item` table.
+  """
+  dailyRate_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Item.dailyRate", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `maxRentalDays` field in the `Item` table.
+  """
+  maxRentalDays_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "Item.maxRentalDays", purpose: QUERY_SUM)
+  """
+  ✨ Sum the `minRentalDays` field in the `Item` table.
+  """
+  minRentalDays_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "Item.minRentalDays", purpose: QUERY_SUM)
+  """
+  ✨ Average the `dailyRate` field in the `Item` table.
+  """
+  dailyRate_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Item.dailyRate", purpose: QUERY_AVG)
+  """
+  ✨ Average the `maxRentalDays` field in the `Item` table.
+  """
+  maxRentalDays_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Item.maxRentalDays", purpose: QUERY_AVG)
+  """
+  ✨ Average the `minRentalDays` field in the `Item` table.
+  """
+  minRentalDays_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Item.minRentalDays", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `availabilityEndDate` field in the `Item` table.
+  """
+  availabilityEndDate_min: Date @fdc_generated(from: "Item.availabilityEndDate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `availabilityStartDate` field in the `Item` table.
+  """
+  availabilityStartDate_min: Date @fdc_generated(from: "Item.availabilityStartDate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `createdAt` field in the `Item` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "Item.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `dailyRate` field in the `Item` table.
+  """
+  dailyRate_min: Float @fdc_generated(from: "Item.dailyRate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `maxRentalDays` field in the `Item` table.
+  """
+  maxRentalDays_min: Int @fdc_generated(from: "Item.maxRentalDays", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `minRentalDays` field in the `Item` table.
+  """
+  minRentalDays_min: Int @fdc_generated(from: "Item.minRentalDays", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `availabilityEndDate` field in the `Item` table.
+  """
+  availabilityEndDate_max: Date @fdc_generated(from: "Item.availabilityEndDate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `availabilityStartDate` field in the `Item` table.
+  """
+  availabilityStartDate_max: Date @fdc_generated(from: "Item.availabilityStartDate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `createdAt` field in the `Item` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "Item.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `dailyRate` field in the `Item` table.
+  """
+  dailyRate_max: Float @fdc_generated(from: "Item.dailyRate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `maxRentalDays` field in the `Item` table.
+  """
+  maxRentalDays_max: Int @fdc_generated(from: "Item.maxRentalDays", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `minRentalDays` field in the `Item` table.
+  """
+  minRentalDays_max: Int @fdc_generated(from: "Item.minRentalDays", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Item.id", purpose: GLOBAL_ID)
+}
+extend type Payment {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Payment", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Payment` table.
+  """
+  _count: Int! @fdc_generated(from: "Payment.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `amount` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  amount_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.amount", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `currency` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  currency_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.currency", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `method` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  method_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.method", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `payerId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  payerId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.payerId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `paymentDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  paymentDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.paymentDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `rentalAgreementId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  rentalAgreementId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.rentalAgreementId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `status` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  status_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.status", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Payment` table where the `transactionId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  transactionId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Payment.transactionId", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `amount` field in the `Payment` table.
+  """
+  amount_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Payment.amount", purpose: QUERY_SUM)
+  """
+  ✨ Average the `amount` field in the `Payment` table.
+  """
+  amount_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Payment.amount", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `amount` field in the `Payment` table.
+  """
+  amount_min: Float @fdc_generated(from: "Payment.amount", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `paymentDate` field in the `Payment` table.
+  """
+  paymentDate_min: Timestamp @fdc_generated(from: "Payment.paymentDate", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `amount` field in the `Payment` table.
+  """
+  amount_max: Float @fdc_generated(from: "Payment.amount", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `paymentDate` field in the `Payment` table.
+  """
+  paymentDate_max: Timestamp @fdc_generated(from: "Payment.paymentDate", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Payment.id", purpose: GLOBAL_ID)
+}
+extend type RentalAgreement {
+  """
+  ✨ List `Payment` objects in a one-to-many relationship (where `Payment`.`rentalAgreement` is this object).
+  """
+  payments_on_rentalAgreement(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Payment_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Payment_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Payment_Having
+  ): [Payment!]! @fdc_generated(from: "Payment.rentalAgreement", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Review` objects in a one-to-many relationship (where `Review`.`rentalAgreement` is this object).
+  """
+  reviews_on_rentalAgreement(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Review_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Review_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Review_Having
+  ): [Review!]! @fdc_generated(from: "Review.rentalAgreement", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "RentalAgreement", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table.
+  """
+  _count: Int! @fdc_generated(from: "RentalAgreement.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `itemId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  itemId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.itemId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `ownerNotes` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  ownerNotes_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.ownerNotes", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `rentalEndDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  rentalEndDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.rentalEndDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `rentalStartDate` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  rentalStartDate_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.rentalStartDate", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `renterId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  renterId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.renterId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `renterNotes` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  renterNotes_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.renterNotes", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `status` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  status_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.status", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `RentalAgreement` table where the `totalPrice` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  totalPrice_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "RentalAgreement.totalPrice", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `totalPrice` field in the `RentalAgreement` table.
+  """
+  totalPrice_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "RentalAgreement.totalPrice", purpose: QUERY_SUM)
+  """
+  ✨ Average the `totalPrice` field in the `RentalAgreement` table.
+  """
+  totalPrice_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "RentalAgreement.totalPrice", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `createdAt` field in the `RentalAgreement` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "RentalAgreement.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `rentalEndDate` field in the `RentalAgreement` table.
+  """
+  rentalEndDate_min: Date @fdc_generated(from: "RentalAgreement.rentalEndDate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `rentalStartDate` field in the `RentalAgreement` table.
+  """
+  rentalStartDate_min: Date @fdc_generated(from: "RentalAgreement.rentalStartDate", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `totalPrice` field in the `RentalAgreement` table.
+  """
+  totalPrice_min: Float @fdc_generated(from: "RentalAgreement.totalPrice", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `RentalAgreement` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "RentalAgreement.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `rentalEndDate` field in the `RentalAgreement` table.
+  """
+  rentalEndDate_max: Date @fdc_generated(from: "RentalAgreement.rentalEndDate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `rentalStartDate` field in the `RentalAgreement` table.
+  """
+  rentalStartDate_max: Date @fdc_generated(from: "RentalAgreement.rentalStartDate", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `totalPrice` field in the `RentalAgreement` table.
+  """
+  totalPrice_max: Float @fdc_generated(from: "RentalAgreement.totalPrice", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "RentalAgreement.id", purpose: GLOBAL_ID)
+}
+extend type Review {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Review", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Review` table.
+  """
+  _count: Int! @fdc_generated(from: "Review.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `comment` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  comment_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.comment", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `itemId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  itemId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.itemId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `rating` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  rating_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.rating", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `rentalAgreementId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  rentalAgreementId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.rentalAgreementId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `reviewFor` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  reviewFor_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.reviewFor", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Review` table where the `reviewerId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  reviewerId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Review.reviewerId", purpose: QUERY_COUNT)
+  """
+  ✨ Sum the `rating` field in the `Review` table.
+  """
+  rating_sum(
+    """
+    Set to true to sum the distinct values.
+    """
+    distinct: Boolean = false
+  ): Int @fdc_generated(from: "Review.rating", purpose: QUERY_SUM)
+  """
+  ✨ Average the `rating` field in the `Review` table.
+  """
+  rating_avg(
+    """
+    Set to true to average the distinct values.
+    """
+    distinct: Boolean = false
+  ): Float @fdc_generated(from: "Review.rating", purpose: QUERY_AVG)
+  """
+  ✨ Minimum of the `createdAt` field in the `Review` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "Review.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `rating` field in the `Review` table.
+  """
+  rating_min: Int @fdc_generated(from: "Review.rating", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `Review` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "Review.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `rating` field in the `Review` table.
+  """
+  rating_max: Int @fdc_generated(from: "Review.rating", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Review.id", purpose: GLOBAL_ID)
+}
+extend type User {
+  """
+  ✨ List `Item` objects in a one-to-many relationship (where `Item`.`owner` is this object).
+  """
+  items_on_owner(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Item_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Item_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Item_Having
+  ): [Item!]! @fdc_generated(from: "Item.owner", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Payment` objects in a one-to-many relationship (where `Payment`.`payer` is this object).
+  """
+  payments_on_payer(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Payment_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Payment_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Payment_Having
+  ): [Payment!]! @fdc_generated(from: "Payment.payer", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `RentalAgreement` objects in a one-to-many relationship (where `RentalAgreement`.`renter` is this object).
+  """
+  rentalAgreements_on_renter(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: RentalAgreement_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [RentalAgreement_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: RentalAgreement_Having
+  ): [RentalAgreement!]! @fdc_generated(from: "RentalAgreement.renter", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Review` objects in a one-to-many relationship (where `Review`.`reviewer` is this object).
+  """
+  reviews_on_reviewer(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Review_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Review_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Review_Having
+  ): [Review!]! @fdc_generated(from: "Review.reviewer", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "User", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `User` table.
+  """
+  _count: Int! @fdc_generated(from: "User.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `address` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  address_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.address", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `contactNumber` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  contactNumber_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.contactNumber", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `email` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  email_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.email", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `firstName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  firstName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.firstName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `lastName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  lastName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.lastName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `passwordHash` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  passwordHash_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.passwordHash", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `profilePictureUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  profilePictureUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.profilePictureUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `username` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  username_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.username", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `createdAt` field in the `User` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "User.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `User` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "User.createdAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "User.id", purpose: GLOBAL_ID)
+}

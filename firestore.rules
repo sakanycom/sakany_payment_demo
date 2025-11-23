@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId);
+      allow update, delete: if isOwner(userId);
+    }
+    
+    // Properties collection
+    match /properties/{propertyId} {
+      allow read: if true; // Anyone can read properties
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && 
+        request.auth.uid == resource.data.landlordId;
+    }
+    
+    // Bookings collection
+    match /bookings/{bookingId} {
+      allow read: if isSignedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.landlordId
+      );
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && (
+        request.auth.uid == resource.data.studentId ||
+        request.auth.uid == resource.data.landlordId
+      );
+      allow delete: if isSignedIn() && 
+        request.auth.uid == resource.data.studentId;
+    }
+    
+    // Reviews collection
+    match /reviews/{reviewId} {
+      allow read: if true; // Anyone can read reviews
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && 
+        request.auth.uid == resource.data.studentId;
+    }
+    
+    // Messages collection
+    match /messages/{messageId} {
+      allow read: if isSignedIn() && (
+        request.auth.uid == resource.data.senderId ||
+        request.auth.uid == resource.data.receiverId
+      );
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && 
+        request.auth.uid == resource.data.receiverId; // Only for marking as read
+    }
+    
+    // Conversations collection
+    match /conversations/{conversationId} {
+      allow read: if isSignedIn() && 
+        request.auth.uid in resource.data.participantIds;
+      allow create, update: if isSignedIn();
+    }
+    
+    // Transactions collection
+    match /transactions/{transactionId} {
+      allow read: if isSignedIn() && 
+        request.auth.uid == resource.data.studentId;
+      allow create: if isSignedIn(); // Cloud Functions will create
+      allow update: if false; // Only Cloud Functions can update
+    }
+    
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && 
+        request.auth.uid == resource.data.userId;
+      allow create, update: if isSignedIn();
+      allow delete: if isSignedIn() && 
+        request.auth.uid == resource.data.userId;
+    }
+  }
+}

@@ -1,0 +1,40 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    username: "exampleUser",
+    email: "example@email.com",
+    passwordHash: "hashed_password",
+    createdAt_expr: "request.time"
+  })
+}
+
+query GetAvailableItems @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  items(where: {availabilityEndDate: {gt_date: {today: true}}}) {
+    id
+    name
+    description
+    dailyRate
+  }
+}
+
+mutation CreateRentalAgreement($itemId: UUID!, $rentalStartDate: Date!, $rentalEndDate: Date!, $totalPrice: Float!) @auth(level: USER) {
+  rentalAgreement_insert(data: {
+    itemId: $itemId,
+    renterId_expr: "auth.uid",
+    rentalStartDate: $rentalStartDate,
+    rentalEndDate: $rentalEndDate,
+    totalPrice: $totalPrice,
+    status: "pending",
+    createdAt_expr: "request.time"
+  })
+}
+
+query GetMyReviews @auth(level: USER) {
+  reviews(where: {reviewerId_expr: "auth.uid"}) {
+    id
+    comment
+    rating
+    item {
+      name
+    }
+  }
+}

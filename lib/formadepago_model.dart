@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import '/flutter_flow/flutter_flow_util.dart';
 
 class FormadepagoModel {
   TextEditingController? textController;
   FocusNode? textFieldFocusNode;
   bool appled = false;
-  
+
   // Mocking nested model
   dynamic descuentoModel; // Using dynamic for simplicity or create a class
 
@@ -13,8 +12,9 @@ class FormadepagoModel {
     textController?.dispose();
     textFieldFocusNode?.dispose();
   }
-  
-  String? Function(BuildContext, String?)? get textControllerValidator => (context, val) => null;
+
+  String? Function(BuildContext, String?)? get textControllerValidator =>
+      (context, val) => null;
 }
 
 // Helper to wrap models
